@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🗓️ Calendario — Interactive Wall Calendar Component
 
-## Getting Started
+A beautifully designed, fully interactive wall calendar component built with **Next.js 15**, **React 19**, and **vanilla CSS**. Inspired by physical wall calendars, this component features a premium dark/light theme, date range selection, integrated notes with localStorage persistence, and page-flip animations.
 
-First, run the development server:
+![Calendario Preview](./public/images/april.png)
+
+## ✨ Features
+
+### Core Features
+- **🖼️ Wall Calendar Aesthetic** — Spiral binding, hero imagery per month, and a clean date grid that emulates a real wall calendar
+- **📅 Day Range Selector** — Click to select start/end dates with visual states for start (indigo), end (pink), and in-between (highlighted range), plus hover preview
+- **📝 Integrated Notes** — Add, view, and delete notes tied to selected date ranges. Notes persist via `localStorage`
+- **📱 Fully Responsive** — Desktop: side-by-side layout; Mobile: gracefully stacked, touch-friendly
+
+### Creative Extras
+- **🔄 Page Flip Animation** — Smooth 3D flip animation when navigating between months
+- **🌓 Dark / Light Theme** — Toggle with smooth transitions. Theme preference saved to `localStorage`
+- **🎊 Holiday Markers** — Emoji indicators on notable holidays (New Year, Christmas, Halloween, etc.)
+- **⌨️ Keyboard Shortcuts** — `←`/`→` for month navigation, `T` for today, `Esc` to clear selection
+- **🎨 Unique Monthly Images** — Each month features its own curated hero image
+- **💡 Color-coded Notes** — Each note gets a random accent color bar for visual distinction
+- **✨ Micro-animations** — Hover effects, slide-in notes, button springs, and scale transitions
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| **Next.js 15** | React framework with App Router |
+| **React 19** | UI rendering & state management |
+| **TypeScript** | Type safety |
+| **Vanilla CSS** | Full design system with CSS custom properties |
+| **localStorage** | Client-side persistence for notes & theme |
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+ 
+- npm
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone <your-repo-url>
+cd calendario
+
+# Install dependencies
+npm install
+
+# Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## 📁 Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── components/
+│   │   ├── WallCalendar.tsx    # Main composition component
+│   │   ├── CalendarHero.tsx    # Hero image with flip animation
+│   │   ├── CalendarGrid.tsx    # Date grid with selection logic
+│   │   ├── CalendarNav.tsx     # Navigation bar
+│   │   ├── CalendarLegend.tsx  # Color legend & keyboard hints
+│   │   ├── NotesPanel.tsx      # Notes sidebar
+│   │   └── SpiralBinding.tsx   # Decorative spiral holes
+│   ├── hooks/
+│   │   └── useCalendar.ts      # Custom hook for all calendar state
+│   ├── utils/
+│   │   └── calendar.ts         # Date utilities, holidays, constants
+│   ├── globals.css              # Complete design system
+│   ├── layout.tsx               # Root layout with SEO metadata
+│   └── page.tsx                 # Main page with theme toggle
+public/
+└── images/                      # Monthly hero images
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🎨 Design Decisions
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Component Architecture** — Each UI piece is a focused, reusable component. State is centralized in a custom `useCalendar` hook to keep components purely presentational.
 
-## Deploy on Vercel
+2. **CSS Custom Properties** — The entire design system uses CSS variables, making theme switching instantaneous without re-renders. Dark and light themes are defined via `[data-theme]` selectors.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. **No External UI Libraries** — Everything is built from scratch with vanilla CSS to demonstrate full control over styling, animations, and responsive behavior.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **localStorage for Persistence** — Notes and theme preferences persist across sessions without any backend. Notes are scoped per month/year.
+
+5. **Accessibility** — All interactive elements have proper `aria-label` attributes, keyboard navigation support, and sufficient color contrast in both themes.
+
+## 📦 Deployment
+
+This project is ready for deployment on **Vercel**:
+
+```bash
+npm run build
+# Deploy via Vercel CLI or connect your GitHub repo
+```
+
+## 📄 License
+
+MIT
